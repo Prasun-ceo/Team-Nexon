@@ -1,0 +1,6 @@
+{
+  "name": "Parcha Saathi",
+  "description": "Read back what is written on a prescription. Never diagnoses, advises, or changes doses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
