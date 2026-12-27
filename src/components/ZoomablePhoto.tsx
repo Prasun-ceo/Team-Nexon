@@ -145,13 +145,13 @@ export function ZoomablePhoto({ src, alt }: ZoomablePhotoProps) {
   return (
     <div className="overflow-hidden rounded-2xl border border-[#DFE4E1] bg-white">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF0EE] px-4 py-2 sm:px-5">
-        <div className="flex items-center gap-2 text-sm">
-          <span className="font-medium text-[#17221E]">Original photo</span>
-          <span aria-hidden="true" className="text-[#DFE4E1]">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-lg">
+          <span className="font-semibold text-[#17221E]">Original photo</span>
+          <span aria-hidden="true" className="hidden text-[#BFC9C4] sm:inline">
             ·
           </span>
-          <span className="text-xs text-[#52605B]">
-            {isZoomed ? 'Drag to pan' : 'Zoom to check handwriting'}
+          <span className="text-[#3E4A45]">
+            {isZoomed ? 'Drag to pan' : 'Zoom to check'}
           </span>
         </div>
 
@@ -161,13 +161,13 @@ export function ZoomablePhoto({ src, alt }: ZoomablePhotoProps) {
             onClick={handleZoomOut}
             disabled={scale <= MIN_SCALE}
             aria-label="Zoom out"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#17221E] transition-colors hover:bg-[#F7F8F7] disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
+            className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl text-[#17221E] transition-colors hover:bg-[#F7F8F7] disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
           >
-            <ZoomOut className="h-4 w-4" aria-hidden="true" />
+            <ZoomOut className="h-5 w-5" aria-hidden="true" />
           </button>
 
           <span
-            className="min-w-[3.25rem] select-none text-center tabular-nums text-xs font-medium text-[#52605B]"
+            className="min-w-[3.75rem] select-none text-center tabular-nums text-lg font-medium text-[#3E4A45]"
             aria-live="polite"
           >
             {zoomPercent}%
@@ -178,9 +178,9 @@ export function ZoomablePhoto({ src, alt }: ZoomablePhotoProps) {
             onClick={handleZoomIn}
             disabled={scale >= MAX_SCALE}
             aria-label="Zoom in"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#17221E] transition-colors hover:bg-[#F7F8F7] disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
+            className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl text-[#17221E] transition-colors hover:bg-[#F7F8F7] disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
           >
-            <ZoomIn className="h-4 w-4" aria-hidden="true" />
+            <ZoomIn className="h-5 w-5" aria-hidden="true" />
           </button>
 
           {isZoomed ? (
@@ -188,9 +188,9 @@ export function ZoomablePhoto({ src, alt }: ZoomablePhotoProps) {
               type="button"
               onClick={handleReset}
               aria-label="Reset zoom"
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#0F5C4D] transition-colors hover:bg-[#EAF2F0] focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
+              className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl text-[#0F5C4D] transition-colors hover:bg-[#EAF2F0] focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <RotateCcw className="h-5 w-5" aria-hidden="true" />
             </button>
           ) : null}
         </div>

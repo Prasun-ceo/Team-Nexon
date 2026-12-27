@@ -70,27 +70,27 @@ export function SourceSheet({ open, onClose, onFileSelected }: SourceSheetProps)
       aria-labelledby="source-sheet-title"
     >
       <div
-        className="absolute inset-0 bg-[#17221E]/40 backdrop-blur-[2px] transition-opacity"
+        className="absolute inset-0 bg-[#17221E]/45 backdrop-blur-[2px] transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="animate-sheet-up relative z-10 w-full max-w-md rounded-t-2xl border border-[#DFE4E1] bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-2xl sm:p-6">
+      <div className="animate-sheet-up relative z-10 w-full max-w-md rounded-t-2xl border border-[#DFE4E1] bg-white p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-2xl sm:p-6">
         <div
           className="mx-auto mb-4 h-1 w-10 rounded-full bg-[#DFE4E1] sm:hidden"
           aria-hidden="true"
         />
 
-        <div className="flex items-start justify-between gap-4">
-          <div>
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
             <h2
               id="source-sheet-title"
-              className="font-display text-xl font-semibold tracking-[-0.015em] text-[#17221E]"
+              className="font-display text-2xl font-semibold tracking-[-0.015em] text-[#17221E]"
             >
               Add a prescription photo
             </h2>
-            <p className="mt-1 text-sm text-[#52605B]">
-              JPG or PNG, up to 8 MB. Take the photo flat in good light.
+            <p className="mt-1 text-lg text-[#3E4A45]">
+              JPG or PNG, up to 8 MB. Take it flat in good light.
             </p>
           </div>
           <button
@@ -98,7 +98,7 @@ export function SourceSheet({ open, onClose, onFileSelected }: SourceSheetProps)
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-[#52605B] transition-colors hover:bg-[#F7F8F7] hover:text-[#17221E] focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
+            className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-xl text-[#3E4A45] transition-colors hover:bg-[#F7F8F7] hover:text-[#17221E] focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -108,24 +108,24 @@ export function SourceSheet({ open, onClose, onFileSelected }: SourceSheetProps)
           <button
             type="button"
             onClick={() => cameraInputRef.current?.click()}
-            className="flex min-h-[56px] w-full items-center gap-4 rounded-xl bg-[#0F5C4D] px-5 py-3.5 text-left text-white transition-colors duration-150 hover:bg-[#0B483C] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
+            className="flex min-h-[60px] w-full items-center gap-4 rounded-xl bg-[#0F5C4D] px-5 py-3.5 text-left text-white transition-colors duration-150 hover:bg-[#0B483C] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
           >
             <Camera className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span className="flex flex-col">
-              <span className="text-base font-semibold leading-tight">Take photo</span>
-              <span className="mt-0.5 text-xs text-white/80">Open your phone camera</span>
+              <span className="text-lg font-semibold leading-tight">Take photo</span>
+              <span className="mt-0.5 text-lg text-white/85">Open your camera</span>
             </span>
           </button>
 
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex min-h-[56px] w-full items-center gap-4 rounded-xl border border-[#DFE4E1] bg-white px-5 py-3.5 text-left text-[#17221E] transition-colors duration-150 hover:bg-[#F7F8F7] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
+            className="flex min-h-[60px] w-full items-center gap-4 rounded-xl border border-[#BFC9C4] bg-white px-5 py-3.5 text-left text-[#17221E] transition-colors duration-150 hover:bg-[#F7F8F7] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
           >
             <Upload className="h-5 w-5 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
             <span className="flex flex-col">
-              <span className="text-base font-semibold leading-tight">Choose from device</span>
-              <span className="mt-0.5 text-xs text-[#52605B]">Select a JPG or PNG file</span>
+              <span className="text-lg font-semibold leading-tight">Choose from device</span>
+              <span className="mt-0.5 text-lg text-[#3E4A45]">Select a JPG or PNG</span>
             </span>
           </button>
         </div>

@@ -1,14 +1,21 @@
+import { useMemo } from 'react';
 import {
   AlertTriangle,
   Calendar,
-  Camera,
   Check,
   Clock,
   Moon,
+  RotateCcw,
   Sun,
   Sunrise,
 } from 'lucide-react';
-import type { ScheduleMedicineItem, ScheduleSlot } from '../scheduleLogic';
+import {
+  buildHinglishScript,
+  type ScheduleMedicineItem,
+  type ScheduleSlot,
+} from '../scheduleLogic';
+import { ListenPanel } from './ListenPanel';
+import { RemindersPanel } from './RemindersPanel';
 
 interface ScheduleViewProps {
   items: ScheduleMedicineItem[];
@@ -17,7 +24,7 @@ interface ScheduleViewProps {
   onToggleSlot: (id: string, slot: ScheduleSlot) => void;
   onToggleConfirmMeaning: (id: string) => void;
   onBackToConfirm: () => void;
-  onScanAnother: () => void;
+  onStartAgain: () => void;
 }
 
 const SLOT_OPTIONS: Array<{ key: ScheduleSlot; label: string }> = [
@@ -76,7 +83,8 @@ function ScheduleSectionCard({
   const doseText = displayValue(medicine.dose);
   const foodText = displayValue(medicine.food);
   const durationText = displayDuration(medicine.duration_days);
-  const followUpText = followUpDate && followUpDate.trim().length > 0 ? followUpDate.trim() : 'Not written';
+  const followUpText =
+    followUpDate && followUpDate.trim().length > 0 ? followUpDate.trim() : 'Not written';
   const freqText = displayValue(medicine.frequency_as_written);
   const nameText = displayValue(medicine.name);
 
@@ -86,90 +94,90 @@ function ScheduleSectionCard({
   return (
     <article
       className={`overflow-hidden rounded-2xl border bg-white ${
-        needsMeaningConfirmation ? 'border-[#ECD4A7]' : 'border-[#DFE4E1]'
+        needsMeaningConfirmation ? 'border-[#E0B566]' : 'border-[#DFE4E1]'
       }`}
     >
       <div className="flex flex-col gap-1 border-b border-[#EDF0EE] px-5 py-4 sm:px-6">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h4 className="text-lg font-semibold leading-snug text-[#17221E]">
+          <h4 className="min-w-0 break-words text-xl font-semibold leading-snug text-[#17221E]">
             {nameText}
           </h4>
           {showBedtimeNote ? (
-            <span className="text-xs font-medium text-[#0F5C4D]">
+            <span className="text-lg font-medium text-[#0F5C4D]">
               {matchedRule.nightLabel}
             </span>
           ) : null}
         </div>
 
         {needsMeaningConfirmation ? (
-          <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#8C4E00]">
-            <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <p className="mt-1 flex items-start gap-2 text-lg font-medium text-[#7A4100]">
+            <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
             <span>Confirm the meaning of {matchedRule.code} above.</span>
           </p>
         ) : null}
       </div>
 
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-4 px-5 py-4 text-sm sm:grid-cols-3 sm:px-6">
-        <div>
-          <dt className="text-xs text-[#52605B]">Strength</dt>
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-4 px-5 py-4 text-lg sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+        <div className="min-w-0">
+          <dt className="text-[#3E4A45]">Strength</dt>
           <dd
-            className={`mt-1 tabular-nums ${
-              strengthText === 'Not written' ? 'text-[#52605B]' : 'font-medium text-[#17221E]'
+            className={`mt-0.5 break-words tabular-nums ${
+              strengthText === 'Not written' ? 'text-[#3E4A45]' : 'font-semibold text-[#17221E]'
             }`}
           >
             {strengthText}
           </dd>
         </div>
 
-        <div>
-          <dt className="text-xs text-[#52605B]">Dose</dt>
+        <div className="min-w-0">
+          <dt className="text-[#3E4A45]">Dose</dt>
           <dd
-            className={`mt-1 tabular-nums ${
-              doseText === 'Not written' ? 'text-[#52605B]' : 'font-medium text-[#17221E]'
+            className={`mt-0.5 break-words tabular-nums ${
+              doseText === 'Not written' ? 'text-[#3E4A45]' : 'font-semibold text-[#17221E]'
             }`}
           >
             {doseText}
           </dd>
         </div>
 
-        <div>
-          <dt className="text-xs text-[#52605B]">Food</dt>
+        <div className="min-w-0">
+          <dt className="text-[#3E4A45]">Food</dt>
           <dd
-            className={`mt-1 ${
-              foodText === 'Not written' ? 'text-[#52605B]' : 'font-medium text-[#17221E]'
+            className={`mt-0.5 break-words ${
+              foodText === 'Not written' ? 'text-[#3E4A45]' : 'font-semibold text-[#17221E]'
             }`}
           >
             {foodText}
           </dd>
         </div>
 
-        <div>
-          <dt className="text-xs text-[#52605B]">Duration</dt>
+        <div className="min-w-0">
+          <dt className="text-[#3E4A45]">Duration</dt>
           <dd
-            className={`mt-1 tabular-nums ${
-              durationText === 'Not written' ? 'text-[#52605B]' : 'font-medium text-[#17221E]'
+            className={`mt-0.5 tabular-nums ${
+              durationText === 'Not written' ? 'text-[#3E4A45]' : 'font-semibold text-[#17221E]'
             }`}
           >
             {durationText}
           </dd>
         </div>
 
-        <div>
-          <dt className="text-xs text-[#52605B]">Written as</dt>
+        <div className="min-w-0">
+          <dt className="text-[#3E4A45]">Written as</dt>
           <dd
-            className={`mt-1 tabular-nums ${
-              freqText === 'Not written' ? 'text-[#52605B]' : 'font-medium text-[#17221E]'
+            className={`mt-0.5 break-words tabular-nums ${
+              freqText === 'Not written' ? 'text-[#3E4A45]' : 'font-semibold text-[#17221E]'
             }`}
           >
             {freqText}
           </dd>
         </div>
 
-        <div>
-          <dt className="text-xs text-[#52605B]">Follow-up date</dt>
+        <div className="min-w-0">
+          <dt className="text-[#3E4A45]">Follow-up date</dt>
           <dd
-            className={`mt-1 tabular-nums ${
-              followUpText === 'Not written' ? 'text-[#52605B]' : 'font-medium text-[#17221E]'
+            className={`mt-0.5 break-words tabular-nums ${
+              followUpText === 'Not written' ? 'text-[#3E4A45]' : 'font-semibold text-[#17221E]'
             }`}
           >
             {followUpText}
@@ -187,10 +195,15 @@ export function ScheduleView({
   onToggleSlot,
   onToggleConfirmMeaning,
   onBackToConfirm,
-  onScanAnother,
+  onStartAgain,
 }: ScheduleViewProps) {
   const followUpText =
     followUpDate && followUpDate.trim().length > 0 ? followUpDate.trim() : 'Not written';
+
+  const { text: hinglishScript, truncated: scriptTruncated } = useMemo(
+    () => buildHinglishScript(items, followUpDate),
+    [items, followUpDate]
+  );
 
   const unassignedItems = items.filter((item) => item.selectedSlots.length === 0);
   const asNeededItems = items.filter((item) => item.selectedSlots.includes('as_needed'));
@@ -202,11 +215,11 @@ export function ScheduleView({
     <section className="animate-fade-in-up mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <div className="flex flex-col gap-2">
         {isSample ? (
-          <p className="text-xs font-medium text-[#8C4E00]">
+          <p className="text-lg font-medium text-[#7A4100]">
             Sample prescription · Made-up data for preview
           </p>
         ) : (
-          <p className="text-xs font-medium text-[#0F5C4D]">
+          <p className="text-lg font-medium text-[#0F5C4D]">
             Built from your confirmed prescription
           </p>
         )}
@@ -215,24 +228,29 @@ export function ScheduleView({
           Your daily schedule
         </h1>
 
-        <p className="text-sm leading-relaxed text-[#52605B] sm:text-base">
+        <p className="text-lg leading-relaxed text-[#3E4A45]">
           Choose Morning, Afternoon, Night, or As needed for each medicine. Exact codes (OD, BD, TDS, HS, SOS) are shown with their meaning for you to confirm.
         </p>
       </div>
 
       {/* Confirmed follow-up date */}
-      <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-[#DFE4E1] bg-white px-5 py-4 sm:px-6">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DFE4E1] bg-white px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
           <Calendar className="h-5 w-5 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
-          <span className="text-sm text-[#52605B]">Follow-up date</span>
+          <span className="text-lg text-[#3E4A45]">Follow-up date</span>
         </div>
         <span
-          className={`tabular-nums text-sm ${
-            followUpText === 'Not written' ? 'text-[#52605B]' : 'font-semibold text-[#17221E]'
+          className={`tabular-nums text-lg ${
+            followUpText === 'Not written' ? 'text-[#3E4A45]' : 'font-semibold text-[#17221E]'
           }`}
         >
           {followUpText}
         </span>
+      </div>
+
+      {/* Hinglish readback audio panel */}
+      <div className="mt-5">
+        <ListenPanel script={hinglishScript} truncated={scriptTruncated} />
       </div>
 
       {/* Medicine slot selection */}
@@ -241,10 +259,10 @@ export function ScheduleView({
           <h2 className="font-display text-2xl font-semibold tracking-[-0.015em] text-[#17221E]">
             Choose times
           </h2>
-          <p className="tabular-nums text-xs text-[#52605B]">
+          <p className="tabular-nums text-lg text-[#3E4A45]">
             {items.length} {items.length === 1 ? 'medicine' : 'medicines'}
             {unconfirmedMatchesCount > 0
-              ? ` · ${unconfirmedMatchesCount} meaning${unconfirmedMatchesCount === 1 ? '' : 's'} to confirm`
+              ? ` · ${unconfirmedMatchesCount} to confirm`
               : ''}
           </p>
         </div>
@@ -264,36 +282,36 @@ export function ScheduleView({
                 className="overflow-hidden rounded-2xl border border-[#DFE4E1] bg-white p-5 sm:p-6"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="text-base font-semibold text-[#17221E] sm:text-lg">
+                  <h3 className="min-w-0 break-words text-xl font-semibold text-[#17221E]">
                     {nameText}
                   </h3>
                   <span
-                    className={`tabular-nums text-sm ${
-                      strengthText === 'Not written' ? 'text-[#52605B]' : 'font-medium text-[#52605B]'
+                    className={`tabular-nums text-lg ${
+                      strengthText === 'Not written' ? 'text-[#3E4A45]' : 'font-medium text-[#3E4A45]'
                     }`}
                   >
                     {strengthText}
                   </span>
                 </div>
 
-                <p className="mt-1 text-sm text-[#52605B]">
+                <p className="mt-1 text-lg text-[#3E4A45]">
                   Frequency as written:{' '}
-                  <span className="tabular-nums font-medium text-[#17221E]">
+                  <span className="tabular-nums font-semibold text-[#17221E]">
                     {freqText}
                   </span>
                 </p>
 
                 {matchedRule ? (
                   <div
-                    className={`mt-4 rounded-xl border px-4 py-3 ${
+                    className={`mt-4 rounded-xl border px-4 py-3.5 ${
                       meaningConfirmed
-                        ? 'border-[#0F5C4D]/25 bg-[#EAF2F0]/65'
-                        : 'border-[#ECD4A7] bg-[#FDF5E7]'
+                        ? 'border-[#0F5C4D]/35 bg-[#EAF2F0]'
+                        : 'border-[#E0B566] bg-[#FDF5E7]'
                     }`}
                   >
                     <p
-                      className={`text-sm ${
-                        meaningConfirmed ? 'text-[#0F5C4D]' : 'text-[#8C4E00]'
+                      className={`text-lg leading-snug ${
+                        meaningConfirmed ? 'text-[#0F5C4D]' : 'text-[#7A4100]'
                       }`}
                     >
                       <span className="font-semibold">{matchedRule.code}:</span>{' '}
@@ -302,8 +320,8 @@ export function ScheduleView({
 
                     <label
                       htmlFor={confirmCheckboxId}
-                      className={`mt-2 flex min-h-[44px] items-center gap-3 select-none ${
-                        canConfirmMeaning ? 'cursor-pointer' : 'cursor-not-allowed opacity-70'
+                      className={`mt-2 flex min-h-[48px] items-center gap-3 select-none ${
+                        canConfirmMeaning ? 'cursor-pointer' : 'cursor-not-allowed opacity-75'
                       }`}
                     >
                       <input
@@ -312,30 +330,30 @@ export function ScheduleView({
                         checked={meaningConfirmed}
                         disabled={!canConfirmMeaning}
                         onChange={() => onToggleConfirmMeaning(item.id)}
-                        className="h-5 w-5 shrink-0 rounded border-[#DFE4E1] accent-[#0F5C4D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] disabled:cursor-not-allowed"
+                        className="h-6 w-6 shrink-0 rounded border-[#BFC9C4] accent-[#0F5C4D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] disabled:cursor-not-allowed"
                       />
-                      <span className="flex items-center gap-1.5 text-sm font-medium text-[#17221E]">
+                      <span className="flex items-center gap-1.5 text-lg font-medium text-[#17221E]">
                         {meaningConfirmed ? (
-                          <Check className="h-4 w-4 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
+                          <Check className="h-5 w-5 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
                         ) : null}
                         <span>I confirm this timing</span>
                       </span>
                     </label>
 
                     {!canConfirmMeaning ? (
-                      <p className="pl-8 text-xs font-medium text-[#8C4E00]">
+                      <p className="pl-9 text-lg font-medium text-[#7A4100]">
                         Pick Morning, Afternoon, or Night below first.
                       </p>
                     ) : null}
                   </div>
                 ) : (
-                  <p className="mt-3 text-xs text-[#52605B]">
+                  <p className="mt-3 text-lg text-[#3E4A45]">
                     Nothing pre-selected for this text. Please choose the time(s) below.
                   </p>
                 )}
 
                 <div
-                  className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+                  className="mt-4 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2 sm:grid-cols-4"
                   role="group"
                   aria-label={`Time options for ${nameText}`}
                 >
@@ -347,10 +365,10 @@ export function ScheduleView({
                         type="button"
                         aria-pressed={active}
                         onClick={() => onToggleSlot(item.id, option.key)}
-                        className={`flex min-h-[46px] items-center justify-center whitespace-nowrap rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] cursor-pointer ${
+                        className={`flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-xl border px-3 py-2.5 text-lg font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] cursor-pointer ${
                           active
                             ? 'border-[#0F5C4D] bg-[#0F5C4D] text-white'
-                            : 'border-[#DFE4E1] bg-white text-[#17221E] hover:bg-[#F7F8F7]'
+                            : 'border-[#BFC9C4] bg-white text-[#17221E] hover:bg-[#F7F8F7]'
                         }`}
                       >
                         {option.label}
@@ -366,10 +384,10 @@ export function ScheduleView({
 
       {/* Notice if any medicines have no selected slot yet */}
       {unassignedItems.length > 0 ? (
-        <div className="mt-8 rounded-2xl border border-[#ECD4A7] bg-[#FDF5E7] px-5 py-4 sm:px-6">
-          <p className="flex items-start gap-2 text-sm font-medium text-[#8C4E00]">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
+        <div className="mt-8 rounded-2xl border border-[#E0B566] bg-[#FDF5E7] px-5 py-4 sm:px-6">
+          <p className="flex items-start gap-2 text-lg font-medium leading-snug text-[#7A4100]">
+            <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 break-words">
               Not placed in the schedule yet:{' '}
               {unassignedItems.map((item) => displayValue(item.medicine.name)).join(', ')}. Choose a time above so nothing is missed.
             </span>
@@ -387,7 +405,7 @@ export function ScheduleView({
               aria-labelledby={`schedule-section-${key}`}
               className="border-t border-[#DFE4E1] pt-6"
             >
-              <div className="flex items-baseline justify-between gap-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <h2
                   id={`schedule-section-${key}`}
                   className="font-display flex items-center gap-3 text-2xl font-semibold tracking-[-0.015em] text-[#17221E] sm:text-3xl"
@@ -395,14 +413,14 @@ export function ScheduleView({
                   <Icon className="h-6 w-6 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
                   <span>{title}</span>
                 </h2>
-                <span className="tabular-nums text-sm text-[#52605B]">
+                <span className="tabular-nums text-lg text-[#3E4A45]">
                   {sectionItems.length} {sectionItems.length === 1 ? 'medicine' : 'medicines'}
                 </span>
               </div>
 
               <div className="mt-4 flex flex-col gap-4">
                 {sectionItems.length === 0 ? (
-                  <p className="rounded-2xl border border-[#DFE4E1] bg-white/70 px-5 py-5 text-sm text-[#52605B]">
+                  <p className="rounded-2xl border border-[#DFE4E1] bg-white px-5 py-5 text-lg text-[#3E4A45]">
                     {emptyText}
                   </p>
                 ) : (
@@ -423,9 +441,9 @@ export function ScheduleView({
         {/* Separate "As needed" section */}
         <section
           aria-labelledby="schedule-section-as-needed"
-          className="mt-2 rounded-2xl border border-[#DFE4E1] bg-[#EEF2F0]/65 p-5 sm:p-6"
+          className="mt-2 rounded-2xl border border-[#DFE4E1] bg-[#EEF2F0] p-5 sm:p-6"
         >
-          <div className="flex items-baseline justify-between gap-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2
               id="schedule-section-as-needed"
               className="font-display flex items-center gap-3 text-2xl font-semibold tracking-[-0.015em] text-[#17221E] sm:text-3xl"
@@ -433,18 +451,18 @@ export function ScheduleView({
               <Clock className="h-6 w-6 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
               <span>As needed</span>
             </h2>
-            <span className="tabular-nums text-sm text-[#52605B]">
+            <span className="tabular-nums text-lg text-[#3E4A45]">
               {asNeededItems.length} {asNeededItems.length === 1 ? 'medicine' : 'medicines'}
             </span>
           </div>
 
-          <p className="mt-1 text-sm text-[#52605B]">
+          <p className="mt-1 text-lg text-[#3E4A45]">
             Only take as directed by your doctor or pharmacist.
           </p>
 
           <div className="mt-4 flex flex-col gap-4">
             {asNeededItems.length === 0 ? (
-              <p className="rounded-2xl border border-[#DFE4E1] bg-white px-5 py-5 text-sm text-[#52605B]">
+              <p className="rounded-2xl border border-[#DFE4E1] bg-white px-5 py-5 text-lg text-[#3E4A45]">
                 No medicines selected for As needed.
               </p>
             ) : (
@@ -461,23 +479,28 @@ export function ScheduleView({
         </section>
       </div>
 
+      {/* Calendar reminders (.ics download) */}
+      <div className="mt-10">
+        <RemindersPanel items={items} followUpDate={followUpDate} />
+      </div>
+
       {/* Navigation actions */}
       <div className="mt-10 flex flex-col gap-3 border-t border-[#DFE4E1] pt-6 sm:flex-row sm:items-center">
         <button
           type="button"
           onClick={onBackToConfirm}
-          className="flex min-h-[54px] w-full items-center justify-center whitespace-nowrap rounded-xl border border-[#DFE4E1] bg-white px-6 py-3.5 text-base font-medium text-[#17221E] transition-colors duration-150 hover:bg-[#F1F4F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] sm:w-auto cursor-pointer"
+          className="flex min-h-[54px] w-full items-center justify-center whitespace-nowrap rounded-xl border border-[#BFC9C4] bg-white px-6 py-3.5 text-lg font-medium text-[#17221E] transition-colors duration-150 hover:bg-[#F1F4F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] sm:w-auto cursor-pointer"
         >
           Back to confirm
         </button>
 
         <button
           type="button"
-          onClick={onScanAnother}
-          className="flex min-h-[54px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-[#0F5C4D] px-6 py-3.5 text-base font-semibold text-white transition-colors duration-150 hover:bg-[#0B483C] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] sm:w-auto cursor-pointer"
+          onClick={onStartAgain}
+          className="flex min-h-[54px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-[#0F5C4D] px-6 py-3.5 text-lg font-semibold text-white transition-colors duration-150 hover:bg-[#0B483C] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] sm:w-auto cursor-pointer"
         >
-          <Camera className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span>Scan another parcha</span>
+          <RotateCcw className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span>Start again</span>
         </button>
       </div>
     </section>

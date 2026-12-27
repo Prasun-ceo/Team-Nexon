@@ -12,6 +12,7 @@ import { HomeView } from './components/HomeView';
 import { LoadingView } from './components/LoadingView';
 import { ScheduleView } from './components/ScheduleView';
 import { SourceSheet } from './components/SourceSheet';
+import { StepIndicator } from './components/StepIndicator';
 import { SAMPLE_EXTRACTION } from './sampleData';
 import {
   buildInitialScheduleItems,
@@ -140,6 +141,9 @@ export default function App() {
   const handleReset = useCallback(() => {
     abortRef.current?.abort();
     abortRef.current = null;
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
     revokePreviewUrl();
     setEditableMedicines([]);
     setFollowUpDate(null);
@@ -148,6 +152,7 @@ export default function App() {
     setErrorState(null);
     setSourceSheetOpen(false);
     setScreen('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [revokePreviewUrl]);
 
   const handleTrySample = useCallback(() => {
@@ -432,12 +437,13 @@ export default function App() {
     [revokePreviewUrl]
   );
 
+  const activeStep: 'scan' | 'check' | 'schedule' =
+    screen === 'confirm' ? 'check' : screen === 'schedule' ? 'schedule' : 'scan';
+
   return (
     <div className="flex min-h-dvh flex-col bg-[#F7F8F7] text-[#17221E]">
-      <Header
-        showReset={screen === 'confirm' || screen === 'schedule' || screen === 'error'}
-        onReset={handleReset}
-      />
+      <Header showReset={screen !== 'home'} onReset={handleReset} />
+      <StepIndicator activeStep={activeStep} />
 
       <main className="flex flex-1 flex-col">
         {screen === 'home' ? (
@@ -471,7 +477,7 @@ export default function App() {
             onToggleSlot={handleToggleScheduleSlot}
             onToggleConfirmMeaning={handleToggleConfirmMeaning}
             onBackToConfirm={handleBackToConfirm}
-            onScanAnother={handleOpenScan}
+            onStartAgain={handleReset}
           />
         ) : null}
 

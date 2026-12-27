@@ -107,7 +107,7 @@ function ConfirmDeleteDialog({
       aria-labelledby="delete-medicine-title"
     >
       <div
-        className="absolute inset-0 bg-[#17221E]/40 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-[#17221E]/45 backdrop-blur-[2px]"
         onClick={onCancel}
         aria-hidden="true"
       />
@@ -116,7 +116,7 @@ function ConfirmDeleteDialog({
         <div className="flex items-start justify-between gap-3">
           <h2
             id="delete-medicine-title"
-            className="font-display text-xl font-semibold tracking-[-0.015em] text-[#17221E]"
+            className="font-display text-2xl font-semibold tracking-[-0.015em] text-[#17221E]"
           >
             Delete this medicine?
           </h2>
@@ -124,29 +124,29 @@ function ConfirmDeleteDialog({
             type="button"
             onClick={onCancel}
             aria-label="Close"
-            className="flex min-h-[40px] min-w-[40px] -mr-2 -mt-2 items-center justify-center rounded-lg text-[#52605B] transition-colors hover:bg-[#F7F8F7] hover:text-[#17221E] focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
+            className="flex min-h-[48px] min-w-[48px] -mr-2 -mt-2 shrink-0 items-center justify-center rounded-xl text-[#3E4A45] transition-colors hover:bg-[#F7F8F7] hover:text-[#17221E] focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="mt-2 text-sm leading-relaxed text-[#52605B]">
-          Remove <span className="font-medium text-[#17221E]">{displayName}</span> from this prescription list?
+        <p className="mt-2 text-lg leading-relaxed text-[#3E4A45]">
+          Remove <span className="font-semibold text-[#17221E]">{displayName}</span> from this prescription list?
         </p>
 
-        <div className="mt-6 flex items-center justify-end gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
           <button
             ref={cancelRef}
             type="button"
             onClick={onCancel}
-            className="min-h-[44px] rounded-xl border border-[#DFE4E1] bg-white px-4 py-2 text-sm font-medium text-[#17221E] transition-colors hover:bg-[#F7F8F7] focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
+            className="min-h-[48px] rounded-xl border border-[#BFC9C4] bg-white px-5 py-2.5 text-lg font-medium text-[#17221E] transition-colors hover:bg-[#F7F8F7] focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="min-h-[44px] rounded-xl bg-[#9B2226] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7F1B1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B2226] cursor-pointer"
+            className="min-h-[48px] rounded-xl bg-[#9B2226] px-5 py-2.5 text-lg font-semibold text-white transition-colors hover:bg-[#7F1B1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B2226] cursor-pointer"
           >
             Delete
           </button>
@@ -178,11 +178,11 @@ function EditableField({
   inputRef,
 }: FieldProps) {
   return (
-    <div className="flex flex-col">
+    <div className="flex min-w-0 flex-col">
       <label
         htmlFor={id}
-        className={`text-xs font-medium ${
-          isUnclear ? 'text-[#8C4E00]' : 'text-[#52605B]'
+        className={`text-lg font-medium ${
+          isUnclear ? 'text-[#7A4100]' : 'text-[#17221E]'
         }`}
       >
         {label}
@@ -196,15 +196,15 @@ function EditableField({
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={isUnclear && value.trim().length === 0 ? true : undefined}
-        className={`mt-1.5 min-h-[44px] w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors duration-150 focus:outline-none ${
+        className={`mt-1.5 min-h-[48px] w-full rounded-xl border px-3.5 py-2.5 text-lg transition-colors duration-150 focus:outline-none ${
           isUnclear
-            ? 'border-[#D89B35] bg-[#FDF5E7] text-[#17221E] placeholder:text-[#8C4E00]/65 focus:border-[#8C4E00] focus:ring-2 focus:ring-[#8C4E00]/20'
-            : 'border-[#DFE4E1] bg-white text-[#17221E] placeholder:text-[#52605B]/60 focus:border-[#0F5C4D] focus:ring-2 focus:ring-[#0F5C4D]/15'
+            ? 'border-[#D89B35] bg-[#FDF5E7] text-[#17221E] placeholder:text-[#7A4100]/75 focus:border-[#7A4100] focus:ring-2 focus:ring-[#7A4100]/20'
+            : 'border-[#BFC9C4] bg-white text-[#17221E] placeholder:text-[#3E4A45]/70 focus:border-[#0F5C4D] focus:ring-2 focus:ring-[#0F5C4D]/20'
         } ${inputMode === 'numeric' ? 'tabular-nums' : ''}`}
       />
       {isUnclear ? (
-        <p className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-[#8C4E00]">
-          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <p className="mt-1.5 flex items-start gap-2 text-lg font-medium leading-snug text-[#7A4100]">
+          <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
           <span>Check the paper or ask a pharmacist</span>
         </p>
       ) : null}
@@ -257,7 +257,7 @@ export function ConfirmView({
     <section className="animate-fade-in-up mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <div className="flex flex-col gap-2">
         {isSample ? (
-          <p className="text-xs font-medium text-[#8C4E00]">
+          <p className="text-lg font-medium text-[#7A4100]">
             Sample prescription · Made-up data for preview
           </p>
         ) : null}
@@ -266,7 +266,7 @@ export function ConfirmView({
           Confirm against the paper
         </h1>
 
-        <p className="text-sm leading-relaxed text-[#52605B] sm:text-base">
+        <p className="text-lg leading-relaxed text-[#3E4A45]">
           Check every card against your prescription, fill in anything marked unclear, and tick each box to continue.
         </p>
       </div>
@@ -279,12 +279,12 @@ export function ConfirmView({
             alt="Prescription photo you can zoom and pan while checking each medicine"
           />
         ) : isSample ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#DFE4E1] bg-white px-5 py-3.5 text-sm text-[#52605B]">
+          <div className="flex flex-col gap-2 rounded-2xl border border-[#DFE4E1] bg-white px-5 py-4 text-lg text-[#3E4A45] sm:flex-row sm:items-center sm:justify-between">
             <span>Sample mode — no prescription photo attached.</span>
             <button
               type="button"
               onClick={onRetake}
-              className="min-h-[40px] whitespace-nowrap font-medium text-[#0F5C4D] hover:underline focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
+              className="min-h-[48px] shrink-0 whitespace-nowrap rounded-xl border border-[#BFC9C4] bg-white px-4 py-2 text-lg font-medium text-[#0F5C4D] hover:bg-[#EAF2F0] focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
             >
               Scan a real photo
             </button>
@@ -293,12 +293,12 @@ export function ConfirmView({
       </div>
 
       {followUpDate ? (
-        <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-[#DFE4E1] bg-white px-5 py-3.5">
-          <div className="flex items-center gap-2.5 text-sm text-[#52605B]">
-            <Calendar className="h-4 w-4 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DFE4E1] bg-white px-5 py-4">
+          <div className="flex items-center gap-2.5 text-lg text-[#3E4A45]">
+            <Calendar className="h-5 w-5 shrink-0 text-[#0F5C4D]" aria-hidden="true" />
             <span>Follow-up date as written</span>
           </div>
-          <span className="tabular-nums text-sm font-semibold text-[#17221E]">
+          <span className="tabular-nums text-lg font-semibold text-[#17221E]">
             {followUpDate}
           </span>
         </div>
@@ -306,28 +306,28 @@ export function ConfirmView({
 
       <div className="mt-6 flex flex-col gap-5">
         {medicines.length === 0 ? (
-          <div className="rounded-2xl border border-[#DFE4E1] bg-white p-8 text-center">
-            <h2 className="font-display text-xl font-semibold text-[#17221E]">
+          <div className="rounded-2xl border border-[#DFE4E1] bg-white p-6 text-center sm:p-8">
+            <h2 className="font-display text-2xl font-semibold text-[#17221E]">
               No medicines left on this list
             </h2>
-            <p className="mt-1.5 text-sm text-[#52605B]">
+            <p className="mt-2 text-lg text-[#3E4A45]">
               Add a medicine manually or retake the prescription photo.
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={handleAdd}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#0F5C4D] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0B483C] sm:w-auto cursor-pointer"
+                className="flex min-h-[52px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#0F5C4D] px-5 py-3 text-lg font-semibold text-white transition-colors hover:bg-[#0B483C] sm:w-auto cursor-pointer"
               >
-                <Plus className="h-4 w-4" aria-hidden="true" />
+                <Plus className="h-5 w-5" aria-hidden="true" />
                 <span>Add medicine</span>
               </button>
               <button
                 type="button"
                 onClick={onRetake}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#DFE4E1] bg-white px-5 py-3 text-sm font-medium text-[#17221E] transition-colors hover:bg-[#F7F8F7] sm:w-auto cursor-pointer"
+                className="flex min-h-[52px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#BFC9C4] bg-white px-5 py-3 text-lg font-medium text-[#17221E] transition-colors hover:bg-[#F7F8F7] sm:w-auto cursor-pointer"
               >
-                <Camera className="h-4 w-4 text-[#52605B]" aria-hidden="true" />
+                <Camera className="h-5 w-5 text-[#3E4A45]" aria-hidden="true" />
                 <span>Retake photo</span>
               </button>
             </div>
@@ -344,41 +344,41 @@ export function ConfirmView({
                 key={medicine.id}
                 className={`overflow-hidden rounded-2xl border bg-white transition-colors duration-150 ${
                   medicine.checked
-                    ? 'border-[#0F5C4D]/45'
+                    ? 'border-[#0F5C4D]/55'
                     : unclearSet.size > 0
-                      ? 'border-[#ECD4A7]'
+                      ? 'border-[#E0B566]'
                       : 'border-[#DFE4E1]'
                 }`}
               >
                 <div
-                  className={`flex items-center justify-between gap-4 border-b px-5 py-3.5 sm:px-6 ${
+                  className={`flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3 sm:px-6 ${
                     medicine.checked
-                      ? 'border-[#0F5C4D]/20 bg-[#EAF2F0]/60'
+                      ? 'border-[#0F5C4D]/25 bg-[#EAF2F0]/75'
                       : unclearSet.size > 0
-                        ? 'border-[#ECD4A7] bg-[#FDF5E7]/65'
+                        ? 'border-[#E0B566] bg-[#FDF5E7]'
                         : 'border-[#EDF0EE] bg-white'
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-2 text-sm">
-                    <span className="shrink-0 tabular-nums text-xs font-medium text-[#52605B]">
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-lg">
+                    <span className="shrink-0 tabular-nums font-semibold text-[#17221E]">
                       Medicine {index + 1}
                     </span>
                     {medicine.checked ? (
                       <>
-                        <span aria-hidden="true" className="text-[#0F5C4D]/40">
+                        <span aria-hidden="true" className="text-[#0F5C4D]/50">
                           ·
                         </span>
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0F5C4D]">
-                          <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 font-medium text-[#0F5C4D]">
+                          <Check className="h-5 w-5 shrink-0" aria-hidden="true" />
                           <span>Checked</span>
                         </span>
                       </>
                     ) : missingUnclear.length > 0 ? (
                       <>
-                        <span aria-hidden="true" className="text-[#8C4E00]/40">
+                        <span aria-hidden="true" className="text-[#7A4100]/50">
                           ·
                         </span>
-                        <span className="truncate text-xs font-medium text-[#8C4E00]">
+                        <span className="font-medium text-[#7A4100]">
                           Needs check
                         </span>
                       </>
@@ -389,9 +389,9 @@ export function ConfirmView({
                     type="button"
                     onClick={() => setPendingDelete(medicine)}
                     aria-label={`Delete medicine ${index + 1}${medicine.name ? ` (${medicine.name})` : ''}`}
-                    className="flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#52605B] transition-colors hover:bg-[#FBEFEF] hover:text-[#9B2226] focus-visible:outline-2 focus-visible:outline-[#9B2226] cursor-pointer"
+                    className="flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-lg font-medium text-[#3E4A45] transition-colors hover:bg-[#FBEFEF] hover:text-[#9B2226] focus-visible:outline-2 focus-visible:outline-[#9B2226] cursor-pointer"
                   >
-                    <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <Trash2 className="h-5 w-5 shrink-0" aria-hidden="true" />
                     <span>Delete</span>
                   </button>
                 </div>
@@ -467,11 +467,11 @@ export function ConfirmView({
                   />
                 </div>
 
-                <div className="border-t border-[#EDF0EE] px-5 py-3.5 sm:px-6">
+                <div className="border-t border-[#EDF0EE] px-5 py-4 sm:px-6">
                   <label
                     htmlFor={checkboxId}
-                    className={`flex min-h-[44px] items-center gap-3 select-none ${
-                      canTick ? 'cursor-pointer' : 'cursor-not-allowed opacity-70'
+                    className={`flex min-h-[48px] items-center gap-3 select-none ${
+                      canTick ? 'cursor-pointer' : 'cursor-not-allowed opacity-75'
                     }`}
                   >
                     <input
@@ -480,15 +480,15 @@ export function ConfirmView({
                       checked={medicine.checked}
                       disabled={!canTick}
                       onChange={() => onToggleChecked(medicine.id)}
-                      className="h-5 w-5 shrink-0 rounded border-[#DFE4E1] accent-[#0F5C4D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] disabled:cursor-not-allowed"
+                      className="h-6 w-6 shrink-0 rounded border-[#BFC9C4] accent-[#0F5C4D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] disabled:cursor-not-allowed"
                     />
-                    <span className="text-sm font-medium text-[#17221E]">
+                    <span className="text-lg font-medium text-[#17221E]">
                       I checked this against the paper
                     </span>
                   </label>
 
                   {!canTick ? (
-                    <p className="mt-1 pl-8 text-xs font-medium text-[#8C4E00]">
+                    <p className="mt-1.5 pl-9 text-lg font-medium leading-snug text-[#7A4100]">
                       Fill in {formatMissingFields(missingUnclear)} before ticking this card.
                     </p>
                   ) : null}
@@ -503,9 +503,9 @@ export function ConfirmView({
             <button
               type="button"
               onClick={handleAdd}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#BFC9C4] bg-white/70 px-5 py-3 text-sm font-medium text-[#0F5C4D] transition-colors hover:border-[#0F5C4D] hover:bg-[#EAF2F0]/50 focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
+              className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#8EA199] bg-white px-5 py-3 text-lg font-medium text-[#0F5C4D] transition-colors hover:border-[#0F5C4D] hover:bg-[#EAF2F0]/60 focus-visible:outline-2 focus-visible:outline-[#0F5C4D] cursor-pointer"
             >
-              <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <Plus className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>Add medicine</span>
             </button>
           </div>
@@ -514,7 +514,7 @@ export function ConfirmView({
 
       {/* Primary confirmation action */}
       <div className="mt-8 flex flex-col gap-3 border-t border-[#DFE4E1] pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="tabular-nums text-sm text-[#52605B]">
+        <p className="tabular-nums text-lg text-[#3E4A45]">
           {medicines.length === 0
             ? 'Add at least one medicine to continue.'
             : allTicked
@@ -526,7 +526,7 @@ export function ConfirmView({
           type="button"
           disabled={!allTicked}
           onClick={onMakeSchedule}
-          className="flex min-h-[54px] w-full items-center justify-center whitespace-nowrap rounded-xl bg-[#0F5C4D] px-7 py-3.5 text-base font-semibold text-white transition-all duration-150 hover:bg-[#0B483C] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-[#DFE4E1] disabled:text-[#52605B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] sm:w-auto cursor-pointer"
+          className="flex min-h-[56px] w-full items-center justify-center whitespace-nowrap rounded-xl bg-[#0F5C4D] px-7 py-3.5 text-lg font-semibold text-white transition-all duration-150 hover:bg-[#0B483C] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-[#DFE4E1] disabled:text-[#3E4A45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C4D] sm:w-auto cursor-pointer"
         >
           Make my schedule
         </button>

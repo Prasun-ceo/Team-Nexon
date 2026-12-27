@@ -358,6 +358,95 @@ async function startServer(): Promise<void> {
     }
   );
 
+  const MAX_SPEAK_TEXT_LENGTH = 1500;
+  const MAX_AUDIO_BYTES = 10 * 1024 * 1024;
+  const SAFE_VOICE_ID_RE = /^[A-Za-z0-9_-]{4,64}$/;
+  const ELEVENLABS_MODEL_ID = 'eleven_multilingual_v2';
+
+  app.post(
+    '/api/speak',
+    express.json({ limit: '16kb' }),
+    async (req: Request, res: Response) => {
+      res.setHeader('Cache-Control', 'no-store');
+
+      try {
+        const body = req.body as Record<string, unknown> | undefined;
+        const rawText = typeof body?.text === 'string' ? body.text : '';
+        const text = rawText.trim();
+
+        if (!text) {
+          res.status(400).json({
+            error: 'empty_text',
+            message: 'There is no text to read aloud.',
+          });
+          return;
+        }
+
+        if (text.length > MAX_SPEAK_TEXT_LENGTH) {
+          res.status(400).json({
+            error: 'text_too_long',
+            message: `Text must be ${MAX_SPEAK_TEXT_LENGTH} characters or fewer.`,
+          });
+          return;
+        }
+
+        const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
+        const voiceId = process.env.ELEVENLABS_VOICE_ID?.trim();
+
+        if (!apiKey || !voiceId || !SAFE_VOICE_ID_RE.test(voiceId)) {
+          res.status(503).json({
+            error: 'tts_not_configured',
+            message: 'Voice service is not configured.',
+          });
+          return;
+        }
+
+        const endpoint = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`;
+        const upstream = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'xi-api-key': apiKey,
+            'Content-Type': 'application/json',
+            Accept: 'audio/mpeg',
+          },
+          body: JSON.stringify({
+            text,
+            model_id: ELEVENLABS_MODEL_ID,
+          }),
+          signal: AbortSignal.timeout(15000),
+        });
+
+        if (!upstream.ok) {
+          res.status(502).json({
+            error: 'tts_failed',
+            message: 'Could not generate audio right now.',
+          });
+          return;
+        }
+
+        const audioArrayBuffer = await upstream.arrayBuffer();
+        if (audioArrayBuffer.byteLength === 0 || audioArrayBuffer.byteLength > MAX_AUDIO_BYTES) {
+          res.status(502).json({
+            error: 'tts_invalid_audio',
+            message: 'Received invalid audio from voice service.',
+          });
+          return;
+        }
+
+        const contentType = upstream.headers.get('content-type') || '';
+        const safeContentType = contentType.startsWith('audio/') ? contentType : 'audio/mpeg';
+        res.setHeader('Content-Type', safeContentType);
+        res.setHeader('Content-Length', String(audioArrayBuffer.byteLength));
+        res.status(200).send(Buffer.from(audioArrayBuffer));
+      } catch {
+        res.status(502).json({
+          error: 'tts_unavailable',
+          message: 'Could not reach the voice service right now.',
+        });
+      }
+    }
+  );
+
   // Return friendly JSON errors for malformed or oversized JSON bodies on /api/*
   app.use('/api', (err: unknown, _req: Request, res: Response, next: NextFunction) => {
     if (!err || typeof err !== 'object') {

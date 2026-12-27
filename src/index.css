@@ -7,13 +7,13 @@
   --color-surface: #FFFFFF;
   --color-line: #DFE4E1;
   --color-ink: #17221E;
-  --color-ink-muted: #52605B;
+  --color-ink-muted: #3E4A45;
   --color-spruce: #0F5C4D;
   --color-spruce-hover: #0B483C;
   --color-spruce-soft: #EAF2F0;
-  --color-amber-ink: #8C4E00;
+  --color-amber-ink: #7A4100;
   --color-amber-soft: #FDF5E7;
-  --color-amber-line: #ECD4A7;
+  --color-amber-line: #E0B566;
   --color-crimson: #9B2226;
   --color-crimson-soft: #FBEFEF;
   --color-crimson-line: #EBC8C9;
@@ -26,6 +26,10 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     overflow-x: hidden;
+  }
+
+  body {
+    font-size: 18px;
   }
 }
 
